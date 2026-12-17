@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Works: chase light</title>
+<meta name="description" content="Sunset Works makes content for brands and personal names, then markets it to the people it is for.">
+<link rel="canonical" href="https://sunsetworks.site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sunset Works">
+<meta property="og:title" content="Sunset Works: chase light">
+<meta property="og:description" content="We make content for brands and names, then get it seen.">
+<meta property="og:url" content="https://sunsetworks.site/">
+<meta property="og:image" content="https://sunsetworks.site/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="loader" aria-hidden="true">
+  <img class="loader__name" src="images/logo-white-520.png" alt="" width="260" height="238">
+  <span class="loader__bar"><i></i></span>
+  <span class="loader__count">0</span>
+</div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+<header class="nav">
+  <a class="nav__brand" href="#top" aria-label="Sunset Works, home"><img src="images/sun.svg" alt="" width="44" height="33"><span>Sunset Works</span></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#work">Work</a><a href="#make">Services</a>
+    <a href="#sizes">Approach</a>
+    <a href="#brands">Clients</a>
+    <a class="btn btn--line" href="#contact" data-cursor="Say hello">Start a project</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 1. The sunset -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="sky" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="horizon"></div>
+      <div class="glint"></div>
+      <div class="grain"></div>
+    </div>
+
+    <div class="hero__content">
+      <p class="hero__kicker reveal">Content and marketing studio</p>
+      <h1 class="hero__title" id="hero-title"><span class="line"><span class="line__in">Chase</span></span> <span class="line"><span class="line__in"><em>light.</em></span></span></h1>
+      <div class="hero__foot">
+        <p class="hero__sub reveal">We make content for brands and names, then get it seen.</p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--solid" href="#contact" data-cursor="Let’s talk">Start a project</a>
+          <a class="btn btn--text" href="#make">What we make</a>
+        </div>
+      </div>
+    </div>
+    <p class="hero__scroll" aria-hidden="true"><span></span>Scroll</p>
+  </section>
+
+  <!-- 2. Ticker -->
+  <section class="ticker" aria-label="What we do">
+    <div class="ticker__track"><span>Content</span><i></i><span><em>Marketing</em></span><i></i><span>Brands</span><i></i><span><em>Names</em></span><i></i><span>Content</span><i></i><span><em>Marketing</em></span><i></i><span>Brands</span><i></i><span><em>Names</em></span><i></i></div>
+  </section>
+
+  <!-- 3. Showreel -->
+  <section class="reel" id="work" aria-labelledby="reel-title">
+    <canvas class="reel__ambient" width="24" height="42" aria-hidden="true"></canvas>
+    <div class="reel__inner">
+      <div class="reel__text">
+        <h2 id="reel-title" class="split-words">The work, <em>in motion.</em></h2>
+        <p>Cafés, car launches, sport and the stage. Under two minutes of what we’ve shot, cut and put out.</p>
+        <div class="reel__actions">
+          <button class="btn btn--solid" type="button" data-reel-sound>Watch with sound</button>
+          <small>Showreel, 1:46</small>
+        </div>
+      </div>
+      <figure class="reel__frame">
+        <video data-reel src="media/showreel.mp4" poster="media/showreel-poster.jpg" width="720" height="1280" controls muted loop playsinline preload="metadata" aria-label="Sunset Works showreel"></video>
+        <button class="reel__toggle" type="button" data-reel-toggle data-cursor="Pause" aria-label="Pause the showreel"></button>
+        <span class="reel__bar" aria-hidden="true"><i data-reel-bar></i></span>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Instagram grids -->
+  <section class="feeds" id="feeds" aria-labelledby="feeds-title">
+    <div class="feeds__inner">
+      <div class="feeds__head">
+        <h2 id="feeds-title" class="split-words">Feeds we’ve <em>built.</em></h2>
+        <p>Four brands, four very different grids. Each one planned, shot and designed by us.</p>
+      </div>
+      <div class="feeds__row" data-feeds>
+        <figure class="feed" data-cursor="Outfitters">
+          <div class="feed__window"><img src="images/grids/outfitters.jpg" alt="Instagram grid we made for Outfitters" width="900" height="1600" loading="lazy" decoding="async"></div>
+          <figcaption><b>Outfitters</b><span>Lookbook shoots and a store-launch countdown.</span></figcaption>
+        </figure>
+        <figure class="feed" data-cursor="Spotify">
+          <div class="feed__window"><img src="images/grids/spotify.jpg" alt="Instagram grid we made for Spotify" width="900" height="1600" loading="lazy" decoding="async"></div>
+          <figcaption><b>Spotify</b><span>Wrapped 2026 for Pakistan, one artist at a time.</span></figcaption>
+        </figure>
+        <figure class="feed" data-cursor="Chery">
+          <div class="feed__window"><img src="images/grids/chery.jpg" alt="Instagram grid we made for Chery" width="900" height="1600" loading="lazy" decoding="async"></div>
+          <figcaption><b>Chery</b><span>Tiggo launches, year-end offers and showroom days.</span></figcaption>
+        </figure>
+        <figure class="feed" data-cursor="Double Shot">
+          <div class="feed__window"><img src="images/grids/double-shot.jpg" alt="Instagram grid we made for Double Shot" width="900" height="1600" loading="lazy" decoding="async"></div>
+          <figcaption><b>Double Shot</b><span>Openings, menus, hiring and the coffee itself.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. What we make: a sideways ride -->
+  <section class="make" id="make" aria-labelledby="make-title">
+    <div class="make__pin">
+      <div class="make__track">
+        <div class="panel panel--intro">
+          <p class="eyebrow">Services</p>
+          <h2 id="make-title">What we <em>make</em></h2>
+          <p>Three disciplines, one studio. Scroll to move through them.</p>
+        </div>
+        <article class="panel">
+          <span class="panel__num" aria-hidden="true">01</span>
+          <div class="panel__body">
+            <h3>Content</h3>
+            <p>Posts, video, photographs and the words around them, made for your business.</p>
+          </div>
+          <figure class="panel__photo">
+            <img src="images/work/studio-shoot.jpg" width="736" height="981" loading="eager" alt="Our crew on set in a lit studio, filming a presenter" style="object-position: 50% 45%">
+          </figure>
+        </article>
+        <article class="panel">
+          <span class="panel__num" aria-hidden="true">02</span>
+          <div class="panel__body">
+            <h3>Marketing</h3>
+            <p>We put that work in front of your market, and keep it there.</p>
+            <p class="panel__stat"><b>$0.0250</b><span class="panel__stat-label">per conversation, in one recent campaign</span>The numbers aren’t that big. What we’re highlighting isn’t the numbers, it’s the $0.0250 cost per conversation. Crazy, huh?</p>
+          </div>
+          <figure class="panel__photo panel__photo--ads">
+            <img src="images/work/ad-mockups.jpg" width="1170" height="512" loading="eager" alt="Three ads we made: an espresso pour, a café corner and a Lahore Marathon 2026 poster">
+            <img class="panel__proof" src="images/work/ad-results.jpg" width="736" height="873" loading="eager" alt="Ad results: 1,256 messaging conversations at $0.025 each, $31.42 spent, 54,230 reach, 72,145 impressions">
+          </figure>
+        </article>
+        <article class="panel">
+          <span class="panel__num" aria-hidden="true">03</span>
+          <div class="panel__body">
+            <h3>Brands <em>&amp;</em> names</h3>
+            <p>For companies, and for the people who are the brand.</p>
+          </div>
+          <figure class="panel__photo">
+            <img src="images/work/creator-shoot.jpg" width="1000" height="1776" loading="eager" alt="A portrait shoot with a creator, seated in a warm, low-lit study" style="object-position: 50% 42%">
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. One idea, every size -->
+  <section class="sizes" id="sizes" aria-labelledby="sizes-title">
+    <div class="sizes__stick">
+      <h2 class="eyebrow" id="sizes-title">One idea, every size</h2>
+      <p class="sizes__line">Made to be <em>seen.</em></p>
+      <p class="sizes__read" aria-hidden="true"><span data-size>Story caption</span></p>
+    </div>
+  </section>
+
+  <!-- 6. Clients -->
+  <section class="brands" id="brands" aria-labelledby="brands-title">
+    <div class="brands__inner">
+      <div class="brands__head">
+        <h2 id="brands-title" class="split-words">Brands we’ve <em>worked with.</em></h2>
+        <p>Car makers, drinks, galleries, apps and the names behind them.</p>
+      </div>
+      <ul class="brands__grid" role="list" data-field>
+        <li class="brand" style="--x:9%;--y:13%;--sx:25%;--sy:4%;--d:1.1;--px:85px;--w:34%"><span class="brand__float"><img src="images/clients/spotify.png" alt="Spotify" width="160" height="160" loading="lazy"></span></li>
+        <li class="brand" style="--x:31%;--y:7%;--sx:72%;--sy:8%;--d:0.8;--px:78px;--w:31%"><span class="brand__float"><img src="images/clients/gatorade.png" alt="Gatorade" width="134" height="160" loading="lazy"></span></li>
+        <li class="brand" style="--x:56%;--y:12%;--sx:30%;--sy:15%;--d:1.15;--px:117px;--w:46%"><span class="brand__float"><img src="images/clients/chery.png" alt="Chery" width="302" height="160" loading="lazy"></span></li>
+        <li class="brand" style="--x:83%;--y:8%;--sx:72%;--sy:20%;--d:0.85;--px:200px;--w:74%"><span class="brand__float"><img src="images/clients/jetour.png" alt="Jetour" width="209" height="28" loading="lazy"></span></li>
+        <li class="brand" style="--x:14%;--y:40%;--sx:28%;--sy:27%;--d:0.9;--px:200px;--w:74%"><span class="brand__float"><img src="images/clients/jaecoo.png" alt="Jaecoo" width="589" height="75" loading="lazy"></span></li>
+        <li class="brand" style="--x:76%;--y:32%;--sx:70%;--sy:33%;--d:1.05;--px:150px;--w:60%"><span class="brand__float"><img src="images/clients/leap-ai.png" alt="leap.ai" width="502" height="160" loading="lazy"></span></li>
+        <li class="brand" style="--x:93%;--y:55%;--sx:24%;--sy:39%;--d:0.85;--px:108px;--w:43%"><span class="brand__float"><img src="images/clients/muse-art-gallery.png" alt="Muse Art Gallery" width="258" height="160" loading="lazy"></span></li>
+        <li class="brand" style="--x:7%;--y:72%;--sx:78%;--sy:62%;--d:1.0;--px:67px;--w:27%"><span class="brand__float"><img src="images/clients/dab-auto-concept.png" alt="DAB Auto Concept" width="101" height="160" loading="lazy"></span></li>
+        <li class="brand" style="--x:30%;--y:63%;--sx:22%;--sy:66%;--d:0.8;--px:77px;--w:31%"><span class="brand__float"><img src="images/clients/servo.png" alt="Servo Motor-Oil" width="132" height="160" loading="lazy"></span></li>
+        <li class="brand" style="--x:70%;--y:62%;--sx:64%;--sy:72%;--d:1.0;--px:176px;--w:70%"><span class="brand__float"><img src="images/clients/upmotion.png" alt="upmotion" width="443" height="103" loading="lazy"></span></li>
+        <li class="brand" style="--x:48%;--y:84%;--sx:26%;--sy:79%;--d:1.1;--px:101px;--w:40%"><span class="brand__float"><img src="images/clients/shaghaf.png" alt="Shaghaf" width="226" height="160" loading="lazy"></span></li>
+        <li class="brand" style="--x:22%;--y:92%;--sx:66%;--sy:85%;--d:0.9;--px:200px;--w:74%"><span class="brand__float"><img src="images/clients/double-shot.png" alt="Double Shot" width="600" height="101" loading="lazy"></span></li>
+        <li class="brand" style="--x:87%;--y:86%;--sx:24%;--sy:92%;--d:0.95;--px:85px;--w:34%"><span class="brand__float"><img src="images/clients/petcan.png" alt="Petcan" width="160" height="160" loading="lazy"></span></li>
+        <li class="brand" style="--x:64%;--y:94%;--sx:70%;--sy:96%;--d:0.85;--px:144px;--w:57%"><span class="brand__float"><img src="images/clients/outfitters.png" alt="Outfitters" width="317" height="110" loading="lazy"></span></li>
+        <li class="brand brand--next" style="--x:47%;--y:42%;--sx:50%;--sy:50%;--d:1"><a href="#contact" data-cursor="Say hello">Your brand <em>next</em></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="contact__glow" aria-hidden="true"></div>
+    <div class="contact__inner">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title" class="split-words">Tell us what you’re <em>making.</em></h2>
+      <div class="contact__row">
+        <dl class="contact__list">
+          <div><dt>Email</dt><dd><a href="mailto:ceo@sunsetworks.site">ceo@sunsetworks.site</a></dd></div>
+          <div><dt>Phone and WhatsApp</dt><dd><a href="tel:+923091408009">+92 309 1408009</a></dd><dd class="contact__wa"><a href="https://wa.me/923091408009?text=Hi%20Sunset%20Works%2C%20I%E2%80%99d%20like%20to%20start%20a%20project." target="_blank" rel="noopener">Message us on WhatsApp</a></dd></div>
+        </dl>
+        <a class="magnet" href="https://wa.me/923091408009?text=Hi%20Sunset%20Works%2C%20I%E2%80%99d%20like%20to%20start%20a%20project." target="_blank" rel="noopener" data-cursor="Open WhatsApp" aria-label="Start a project on WhatsApp (opens WhatsApp)"><span>Start a project</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__giant" aria-hidden="true"><div class="foot__track"><span>Sunset Works</span><i></i><span><em>Chase light</em></span><i></i><span>Sunset Works</span><i></i><span><em>Chase light</em></span><i></i></div></div>
+  <img class="foot__logo" src="images/logo-white-520.png" alt="Sunset Works, Chase light" width="260" height="238" loading="lazy">
+  <div class="foot__row">
+    <p>&copy; 2026 Sunset Works</p>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="#make">Services</a><a href="#sizes">Approach</a><a href="#contact">Contact</a></nav>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
