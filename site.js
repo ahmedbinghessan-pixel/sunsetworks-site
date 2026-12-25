@@ -147,6 +147,22 @@
     },
   });
 
+  /* Calendars: the heading rises, the deck pile fans out as you scroll, the month fills in. */
+  gsap.from('.cal__head .word > span', { yPercent: 110, stagger: 0.06, duration: 1.3, ease, scrollTrigger: { trigger: '.cal', start: 'top 70%' } });
+  gsap.from('.cal__head p', { y: 30, opacity: 0, duration: 1.2, ease, scrollTrigger: { trigger: '.cal', start: 'top 65%' } });
+  ScrollTrigger.matchMedia({
+    '(min-width: 60rem)': () => {
+      const cards = gsap.utils.toArray('.deck__card');
+      const mid = (cards.length - 1) / 2;
+      cards.forEach((c, i) => {
+        const o = i - mid;
+        gsap.set(c, { zIndex: 5 - Math.abs(Math.round(o)) });
+        gsap.fromTo(c, { x: 0, y: 40, rotation: o * 3, scale: 0.92 }, { x: () => o * Math.min(innerWidth * 0.125, 200), y: Math.abs(o) * 26, rotation: o * 6, scale: 1, ease: 'none', scrollTrigger: { trigger: '.deck', start: 'top 85%', end: 'top 30%', scrub: 1, invalidateOnRefresh: true } });
+      });
+    },
+  });
+  gsap.from('.cal__post', { y: 16, opacity: 0, duration: 0.7, stagger: 0.05, ease, scrollTrigger: { trigger: '.cal__grid', start: 'top 75%' } });
+
   /* One idea, every size: the line grows from a story caption to a billboard. */
   const sizeLabel = document.querySelector('[data-size]');
   const steps = ['Story caption', 'Post', 'Poster', 'Billboard'];

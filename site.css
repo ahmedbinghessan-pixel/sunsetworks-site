@@ -178,6 +178,57 @@ html:not(.js) .panel__art--rings i { opacity: 0.4; }
 }
 
 
+/* ---------- Content calendars ---------- */
+.cal { padding: clamp(110px, 13vw, 200px) var(--gutter); }
+.cal__inner { max-width: 1320px; margin-inline: auto; display: grid; gap: clamp(56px, 7vw, 104px); }
+.cal__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; }
+.cal__head h2 { font-size: clamp(3.5rem, 8vw, 8rem); line-height: 0.92; max-width: 10ch; overflow-wrap: break-word; min-width: 0; }
+.cal__head p { max-width: 34ch; margin: 0; font-size: 1.125rem; color: var(--ivory-2); }
+
+/* Deck pages: a row you can swipe; with motion on wide screens, a pile that fans out. */
+.deck { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 560px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding: 8px var(--gutter) 24px; }
+.deck::-webkit-scrollbar { display: none; }
+.deck__card { margin: 0; scroll-snap-align: center; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--night-3); box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.9); }
+.deck__card img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 60rem) {
+  .motion .deck { display: block; position: relative; overflow: visible; margin: 0; padding: 0; height: clamp(300px, 30vw, 440px); }
+  .motion .deck__card { position: absolute; left: 50%; top: 0; width: min(44vw, 600px); translate: -50% 0; transition: scale 0.6s var(--ease), box-shadow 0.6s var(--ease); cursor: zoom-in; }
+  .motion .deck__card:hover { scale: 1.06; z-index: 10; box-shadow: 0 50px 120px -30px rgba(122, 44, 240, 0.45); }
+}
+
+/* The month */
+.cal__month { display: grid; gap: 24px; }
+.cal__bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; }
+.cal__bar h3 { font-size: clamp(2rem, 3.4vw, 3rem); }
+.cal__key { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; color: var(--ivory-2); }
+.cal__key li { display: flex; align-items: center; gap: 8px; }
+.cal__dot { width: 10px; height: 10px; border-radius: 50%; }
+.cal__dot--reel { background: var(--coral); }
+.cal__dot--carousel { background: var(--sun-1); }
+.cal__dot--static { border: 1px solid var(--ivory); }
+.cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.cal__wd { padding: 12px 14px; font-size: 0.8125rem; color: var(--muted); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cal__day { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: clamp(96px, 9vw, 128px); padding: 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cal__day.is-blank { background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(255, 255, 255, 0.025) 8px 9px); }
+.cal__date { font: 400 1.25rem/1 var(--font-display); color: var(--muted); }
+.cal__dw { display: none; }
+.has-post .cal__date { color: var(--ivory); }
+.cal__post { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; font-size: 0.8125rem; line-height: 1.25; transition: translate 0.4s var(--ease); }
+.cal__post small { font-size: 0.75rem; opacity: 0.75; }
+.cal__post--reel { background: var(--coral); color: var(--ivory); }
+.cal__post--carousel { background: var(--sun-1); color: var(--night); }
+.cal__post--static { border: 1px solid var(--line); color: var(--ivory); background: var(--night-2); }
+.cal__day:hover .cal__post { translate: 0 -3px; }
+/* On phones the month reads as a list of the days that have posts. */
+@media (max-width: 47.99rem) {
+  .cal__grid { display: grid; grid-template-columns: minmax(0, 1fr); border-left: 0; }
+  .cal__wd, .cal__day:not(.has-post) { display: none; }
+  .cal__day { flex-direction: row; align-items: center; gap: 16px; min-height: 0; padding: 12px 0; border-right: 0; }
+  .cal__date { flex: none; width: 64px; font-size: 1.125rem; }
+  .cal__dw { display: inline; font: 500 0.8125rem/1 var(--font-body); color: var(--muted); }
+  .cal__post { flex: 1; font-size: 0.9375rem; }
+}
+
 /* ---------- One idea, every size ---------- */
 .sizes { position: relative; background: var(--night); }
 .sizes__stick { position: relative; min-height: 100vh; display: grid; place-items: center; align-content: center; gap: 28px; padding: 120px var(--gutter); text-align: center; overflow: clip; }
