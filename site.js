@@ -92,9 +92,11 @@
     .from('.hero__kicker', { opacity: 0, y: 12, duration: 1.4, ease }, 'dark+=2.2')
     .from('.hero__title .line__in', { yPercent: 130, opacity: 0, duration: 1.5, stagger: 0.75, ease }, 'dark+=2.9')
     .from('.hero__title em', { textShadow: '0 0 60px rgba(217, 194, 255, 1)', duration: 2.4, ease: 'power2.out' }, 'dark+=3.65')
-    .from('.hero__sub, .hero__actions', { y: 24, opacity: 0, duration: 1.2, stagger: 0.25, ease }, 'dark+=4.7')
-    .from('.nav', { yPercent: -100, opacity: 0, duration: 1.2, ease, clearProps: 'transform,opacity' }, 'dark+=5.1')
-    .from('.hero__scroll', { opacity: 0, duration: 1, ease: 'none' }, 'dark+=5.4');
+    .from('.hero__sub span:first-child', { y: 24, opacity: 0, duration: 1.2, ease }, 'dark+=4.7')
+    .from('.hero__sub span:last-child', { y: 24, opacity: 0, duration: 1.2, ease }, 'dark+=5.5')
+    .from('.hero__actions', { y: 24, opacity: 0, duration: 1.2, ease }, 'dark+=6')
+    .from('.nav', { yPercent: -100, opacity: 0, duration: 1.2, ease, clearProps: 'transform,opacity' }, 'dark+=6.3')
+    .from('.hero__scroll', { opacity: 0, duration: 1, ease: 'none' }, 'dark+=6.6');
 
   /* The sun sets as you scroll, the sky cools, the title drifts. */
   const hero = document.querySelector('.hero');

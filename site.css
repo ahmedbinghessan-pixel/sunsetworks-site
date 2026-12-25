@@ -101,6 +101,8 @@ a { color: inherit; }
 .line__in { display: inline-block; }
 .hero__foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-top: clamp(20px, 3vh, 36px); padding-top: 24px; border-top: 1px solid var(--line); }
 .hero__sub { max-width: 34ch; font-size: clamp(1.05rem, 1.3vw, 1.25rem); color: var(--ivory-2); }
+.hero__sub span { display: inline-block; }
+.hero__sub span:last-child { color: var(--ivory); }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
 .hero__scroll { position: absolute; right: var(--gutter); top: 42%; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 0.75rem; letter-spacing: 0.04em; color: var(--muted); writing-mode: vertical-rl; }
 .hero__scroll span { position: relative; width: 1px; height: 64px; background: var(--line); overflow: hidden; }
