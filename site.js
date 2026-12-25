@@ -75,15 +75,26 @@
   const loader = document.querySelector('.loader');
   const count = document.querySelector('.loader__count');
   const n = { v: 0 };
+  /* Then the hero holds back: darkness, one line of light on the horizon, a slow sunrise,
+     and only then the words, one at a time, with the actions last. */
+  gsap.set('.dusk', { opacity: 1 });
   gsap.timeline({ onComplete: () => loader.remove() })
     .from('.loader__name', { yPercent: 60, opacity: 0, duration: 1, ease }, 0)
-    .to('.loader__bar i', { scaleX: 1, duration: 1.4, ease: 'power2.inOut' }, 0.1)
-    .to(n, { v: 100, duration: 1.4, ease: 'power2.inOut', onUpdate: () => { count.textContent = String(Math.round(n.v)).padStart(3, '0'); } }, 0.1)
-    .to(loader, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, 1.6)
-    .from('.sun', { yPercent: 40, scale: 0.85, opacity: 0, duration: 2.2, ease }, 1.9)
-    .from('.hero__title .line__in', { yPercent: 105, duration: 1.4, stagger: 0.12, ease }, 2.05)
-    .from('.hero .reveal', { y: 24, opacity: 0, duration: 1.2, stagger: 0.1, ease }, 2.3)
-    .from('.nav', { yPercent: -100, opacity: 0, duration: 1.2, ease, clearProps: 'transform,opacity' }, 2.3);
+    .to('.loader__bar i', { scaleX: 1, duration: 1.3, ease: 'power2.inOut' }, 0.1)
+    .to(n, { v: 100, duration: 1.3, ease: 'power2.inOut', onUpdate: () => { count.textContent = String(Math.round(n.v)).padStart(3, '0'); } }, 0.1)
+    .to(loader, { opacity: 0, duration: 0.9, ease: 'power2.inOut' }, 1.5)
+    .addLabel('dark', 2.4)
+    .to('.horizon-line', { scaleX: 1, opacity: 1, duration: 1.6, ease: 'power3.inOut' }, 'dark')
+    .from('.sun-rise', { yPercent: 46, duration: 3.6, ease: 'power2.out' }, 'dark+=1.1')
+    .to('.dusk', { opacity: 0, duration: 3.2, ease: 'power1.inOut' }, 'dark+=1.3')
+    .from('.glint', { opacity: 0, duration: 2, ease: 'none' }, 'dark+=2.6')
+    .to('.horizon-line', { opacity: 0.35, duration: 2, ease: 'none' }, 'dark+=2.6')
+    .from('.hero__kicker', { opacity: 0, y: 12, duration: 1.4, ease }, 'dark+=2.2')
+    .from('.hero__title .line__in', { yPercent: 130, opacity: 0, duration: 1.5, stagger: 0.75, ease }, 'dark+=2.9')
+    .from('.hero__title em', { textShadow: '0 0 60px rgba(217, 194, 255, 1)', duration: 2.4, ease: 'power2.out' }, 'dark+=3.65')
+    .from('.hero__sub, .hero__actions', { y: 24, opacity: 0, duration: 1.2, stagger: 0.25, ease }, 'dark+=4.7')
+    .from('.nav', { yPercent: -100, opacity: 0, duration: 1.2, ease, clearProps: 'transform,opacity' }, 'dark+=5.1')
+    .from('.hero__scroll', { opacity: 0, duration: 1, ease: 'none' }, 'dark+=5.4');
 
   /* The sun sets as you scroll, the sky cools, the title drifts. */
   const hero = document.querySelector('.hero');

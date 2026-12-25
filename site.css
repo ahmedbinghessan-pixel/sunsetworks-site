@@ -83,6 +83,11 @@ a { color: inherit; }
 .sun { position: absolute; left: 50%; top: 24%; width: min(56vmin, 600px); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 50% 38%, var(--sun-1) 0%, var(--sun-2) 38%, var(--sun-3) 68%, var(--sun-4) 100%); }
 .sun::after { content: ""; position: absolute; inset: -55%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(122, 44, 240, 0.42) 0%, rgba(61, 15, 138, 0.16) 38%, transparent 66%); animation: breathe 9s ease-in-out infinite; }
 @keyframes breathe { 50% { opacity: 0.65; transform: scale(1.06); } }
+.sun-rise { position: absolute; inset: 0; }
+/* The intro's darkness and its first line of light: only there to be animated away. */
+.dusk, .horizon-line { display: none; }
+.motion .dusk { display: block; position: absolute; inset: 0; background: var(--night); opacity: 0; pointer-events: none; }
+.motion .horizon-line { display: block; position: absolute; left: 0; right: 0; top: 62%; height: 1px; background: linear-gradient(90deg, transparent, var(--sun-1) 30%, var(--ivory) 50%, var(--sun-1) 70%, transparent); opacity: 0; transform: scaleX(0); z-index: 1; pointer-events: none; }
 .horizon { position: absolute; left: 0; right: 0; top: 62%; bottom: 0; background: linear-gradient(180deg, rgba(10, 10, 11, 0.88), var(--night) 60%); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-top: 1px solid rgba(196, 168, 255, 0.35); }
 .glint { position: absolute; left: 50%; top: 62%; width: min(46vmin, 480px); height: 26%; translate: -50% 0; background: repeating-linear-gradient(180deg, rgba(122, 44, 240, 0.55) 0 2px, transparent 2px 11px); -webkit-mask-image: radial-gradient(60% 100% at 50% 0%, #000, transparent 80%); mask-image: radial-gradient(60% 100% at 50% 0%, #000, transparent 80%); opacity: 0.6; animation: shimmer 4s ease-in-out infinite; }
 @keyframes shimmer { 50% { opacity: 0.3; transform: scaleX(0.92); } }
