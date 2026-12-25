@@ -116,12 +116,7 @@ a { color: inherit; }
 .ticker__set img:hover { opacity: 1; scale: 1.08; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-@media (prefers-reduced-motion: reduce) {
-  .ticker__track { animation: none; width: auto; }
-  .ticker__set { flex-wrap: wrap; justify-content: center; gap: 28px 48px; padding: 0 var(--gutter); }
-  .ticker__set[aria-hidden] { display: none; }
-  .ticker__rail { -webkit-mask-image: none; mask-image: none; }
-}
+/* The logos keep moving for everyone, like a carousel; hovering pauses them. */
 
 /* ---------- What we make ---------- */
 .make { background: var(--night); }
@@ -321,5 +316,5 @@ html:not(.motion) .feed__window { overflow-y: auto; overscroll-behavior: contain
 
 /* ---------- Reduced motion: still, and complete ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  *:not(.ticker__track), *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
