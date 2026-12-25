@@ -323,6 +323,54 @@ html:not(.motion) .feed__window { overflow-y: auto; overscroll-behavior: contain
 }
 
 
+/* ---------- How a month works ---------- */
+.how { padding: clamp(110px, 13vw, 200px) var(--gutter); }
+.how__inner { max-width: 1320px; margin-inline: auto; display: grid; gap: clamp(48px, 6vw, 88px); }
+.how h2, .faq h2 { font-size: clamp(3.5rem, 8vw, 8rem); line-height: 0.92; max-width: 12ch; overflow-wrap: break-word; min-width: 0; }
+.how__track { position: relative; }
+.how__line { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); }
+.how__line i { position: absolute; inset: 0; background: var(--sunset); transform-origin: left; transform: scaleX(1); }
+.motion .how__line i { transform: scaleX(0); }
+.how__steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); margin: 0; padding: 0; list-style: none; }
+.step { display: grid; align-content: start; gap: 14px; padding-top: clamp(28px, 3vw, 40px); }
+.step__num { font: italic 400 clamp(3rem, 5vw, 4.5rem)/1 var(--font-display); color: var(--accent-lit); }
+.step h3 { font-size: clamp(1.75rem, 2.4vw, 2.25rem); }
+.step p { margin: 0; max-width: 28ch; color: var(--ivory-2); }
+@media (max-width: 59.99rem) {
+  .how__steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .how__line { left: 0; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+  .how__line i { transform-origin: top; }
+  .motion .how__line i { transform: scaleY(0); }
+  .step { grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 16px; padding: 0 0 40px 24px; }
+  .step__num { grid-row: span 2; font-size: 2.5rem; }
+}
+
+/* ---------- Questions ---------- */
+.faq { padding: 0 var(--gutter) clamp(110px, 13vw, 200px); }
+.faq__inner { max-width: 1320px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.faq__list { border-top: 1px solid var(--line); }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__item summary { position: relative; display: block; padding: 26px 56px 26px 0; font: 400 clamp(1.5rem, 2.2vw, 2rem)/1.15 var(--font-display); cursor: pointer; list-style: none; transition: color 0.4s var(--ease); }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 16px; height: 16px; translate: 0 -50%; background: linear-gradient(var(--ivory), var(--ivory)) center / 100% 1px no-repeat, linear-gradient(var(--ivory), var(--ivory)) center / 1px 100% no-repeat; transition: rotate 0.5s var(--ease); }
+.faq__item[open] summary::after { rotate: 135deg; }
+.faq__item summary:hover { color: var(--accent-lit); }
+.faq__item summary:focus-visible { outline: 2px solid var(--sun-2); outline-offset: 4px; }
+.faq__item p { margin: 0; padding: 0 56px 28px 0; max-width: 56ch; color: var(--ivory-2); font-size: 1.0625rem; }
+.faq__item a { color: var(--accent-lit); }
+@media (max-width: 59.99rem) { .faq__inner { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Lightbox ---------- */
+.lightbox { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 92vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(10, 10, 11, 0.88); backdrop-filter: blur(8px); }
+.lightbox img { display: block; max-width: 94vw; max-height: 86vh; width: auto; height: auto; border-radius: 12px; }
+.lightbox__close { position: absolute; right: 0; top: -48px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--night-2); color: var(--ivory); font: 500 0.875rem/1 var(--font-body); cursor: pointer; }
+.lightbox__close:hover { border-color: var(--sun-2); }
+.lightbox__close:focus-visible { outline: 2px solid var(--sun-2); outline-offset: 3px; }
+.lightbox[open] img { animation: pop 0.5s var(--ease); }
+@keyframes pop { from { opacity: 0; transform: scale(0.94); } }
+.js .deck__card, .js .still { cursor: zoom-in; }
+
 .contact { position: relative; padding: clamp(120px, 15vw, 220px) var(--gutter); overflow: clip; isolation: isolate; }
 .contact__glow { position: absolute; left: 50%; bottom: -55vmin; z-index: -1; width: 110vmin; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle, rgba(122, 44, 240, 0.55), rgba(61, 15, 138, 0.2) 45%, transparent 70%); filter: blur(20px); }
 .contact__inner { max-width: 1320px; margin-inline: auto; display: grid; gap: clamp(36px, 5vw, 64px); }

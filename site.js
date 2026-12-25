@@ -16,6 +16,21 @@
     el.innerHTML = parts.join('');
   });
 
+  /* Click a deck page or a still to see it large. */
+  const box = document.querySelector('.lightbox');
+  if (box && box.showModal) {
+    const big = box.querySelector('img');
+    document.querySelectorAll('.deck__card img, .still img').forEach((img) => {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      const open = () => { big.src = img.currentSrc || img.src; big.alt = img.alt; box.showModal(); };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    box.querySelector('.lightbox__close').addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  }
+
   /* Showreel: plays muted while on screen; "Watch with sound" restarts it with sound and native controls. */
   const reelVideo = document.querySelector('[data-reel]');
   if (reelVideo) {
@@ -162,6 +177,16 @@
     },
   });
   gsap.from('.cal__post', { y: 16, opacity: 0, duration: 0.7, stagger: 0.05, ease, scrollTrigger: { trigger: '.cal__grid', start: 'top 75%' } });
+
+  /* How a month works: the line draws through the steps; each step rises as it's reached. */
+  gsap.from('.how .word > span', { yPercent: 110, stagger: 0.06, duration: 1.3, ease, scrollTrigger: { trigger: '.how', start: 'top 70%' } });
+  gsap.from('.faq .word > span', { yPercent: 110, stagger: 0.06, duration: 1.3, ease, scrollTrigger: { trigger: '.faq', start: 'top 75%' } });
+  ScrollTrigger.matchMedia({
+    '(min-width: 60rem)': () => { gsap.to('.how__line i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.how__track', start: 'top 80%', end: 'bottom 50%', scrub: 1 } }); },
+    '(max-width: 59.99rem)': () => { gsap.to('.how__line i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.how__track', start: 'top 70%', end: 'bottom 60%', scrub: 1 } }); },
+  });
+  gsap.utils.toArray('.step').forEach((s, i) => gsap.from(s, { y: 40, opacity: 0, duration: 1.1, ease, scrollTrigger: { trigger: '.how__track', start: `top ${80 - i * 8}%` } }));
+  gsap.from('.faq__item', { y: 24, opacity: 0, stagger: 0.08, duration: 1, ease, scrollTrigger: { trigger: '.faq__list', start: 'top 80%' } });
 
   /* One idea, every size: the line grows from a story caption to a billboard. */
   const sizeLabel = document.querySelector('[data-size]');
