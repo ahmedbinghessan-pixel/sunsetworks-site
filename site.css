@@ -168,6 +168,7 @@ html:not(.js) .panel__art--rings i { opacity: 0.4; }
   .motion .panel--reel { width: min(92vw, 1240px); padding-left: 0; }
   .motion .panel--reel .reel__frame { width: auto; height: calc(var(--ph) - 2 * var(--pp)); }
   /* Pictures set the width of these panels: a heading column, then the pictures at panel height. */
+  .motion .panel--stills .panel__head h3 { font-size: clamp(2.75rem, 3.8vw, 4.25rem); }
   .motion .panel--stills, .motion .panel--feeds { width: max-content; grid-template-columns: minmax(240px, 22vw) auto; align-items: stretch; }
   .motion .panel--stills .stills { --sg: clamp(10px, 1.2vw, 18px); grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: max-content; gap: var(--sg); align-content: center; }
   .motion .panel--stills .still { height: calc((var(--ph) - 2 * var(--pp) - var(--sg)) / 2); width: auto; }
@@ -288,6 +289,7 @@ html:not(.js) [data-shuffle] { display: none; }
 /* A panel with a heading on the left and a wide body of pictures. */
 .panel__head { display: grid; gap: 16px; align-self: end; }
 .panel__head h3 { font-size: clamp(3rem, 5.5vw, 5.75rem); }
+.nowrap-line { display: block; }
 
 /* Stills from the reel */
 .panel--stills, .panel--feeds { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
